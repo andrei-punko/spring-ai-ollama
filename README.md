@@ -78,7 +78,8 @@ curl -N -H 'Content-Type: application/json' \
   -X POST http://localhost:8090/api/generate/stream
 ```
 The conversation identifier is returned in the `X-Conversation-Id` response header; send it in the request body as
-`conversationId` to continue the same conversation.
+`conversationId` to continue the same conversation. If an error occurs during streaming, the stream emits an `error`
+event whose JSON data is an RFC 7807 `ProblemDetail`.
 
 Or you could use prepared collection of Postman requests from [postman folder](postman). Just import them into your
 Postman

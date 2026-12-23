@@ -87,6 +87,26 @@ class ChatControllerValidationTest {
     }
 
     @Test
+    void sendsErrorEventWhenStreamFailsAfterStart() throws Exception {
+        when(chatService.generateStream(anyString(), anyString()))
+                .thenReturn(Flux.concat(Flux.just("first "), Flux.error(new ResourceAccessException("Connection refused"))));
+
+        MvcResult mvcResult = mockMvc.perform(post("/api/generate/stream")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"prompt\":\"Tell me about Belarus\"}"))
+                .andExpect(request().asyncStarted())
+                .andReturn();
+
+        mockMvc.perform(asyncDispatch(mvcResult))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_EVENT_STREAM))
+                .andExpect(content().string(containsString("first")))
+                .andExpect(content().string(containsString("event:error")))
+                .andExpect(content().string(containsString("\"status\":503")))
+                .andExpect(content().string(containsString("AI service is temporarily unavailable")));
+    }
+
+    @Test
     void rejectsBlankPrompt() throws Exception {
         mockMvc.perform(post("/api/generate")
                         .contentType(MediaType.APPLICATION_JSON)

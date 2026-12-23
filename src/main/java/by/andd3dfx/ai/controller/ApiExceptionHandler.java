@@ -38,24 +38,28 @@ public class ApiExceptionHandler {
     @ExceptionHandler({TransientAiException.class, ResourceAccessException.class})
     ResponseEntity<ProblemDetail> handleTransientAiFailure(RuntimeException exception) {
         log.warn("AI service is temporarily unavailable: {}", exception.getMessage());
-        return problem(HttpStatus.SERVICE_UNAVAILABLE, "AI service is temporarily unavailable");
+        return problem(ApiProblems.forAiFailure(exception));
     }
 
     @ExceptionHandler(NonTransientAiException.class)
     ResponseEntity<ProblemDetail> handleNonTransientAiFailure(NonTransientAiException exception) {
         log.warn("AI service rejected the request: {}", exception.getMessage());
-        return problem(HttpStatus.BAD_GATEWAY, "AI service returned an error");
+        return problem(ApiProblems.forAiFailure(exception));
     }
 
     @ExceptionHandler(RestClientException.class)
     ResponseEntity<ProblemDetail> handleClientFailure(RestClientException exception) {
         log.warn("AI service request failed: {}", exception.getMessage());
-        return problem(HttpStatus.BAD_GATEWAY, "AI service returned an error");
+        return problem(ApiProblems.forAiFailure(exception));
     }
 
     private ResponseEntity<ProblemDetail> problem(HttpStatus status, String detail) {
-        return ResponseEntity.status(status)
+        return problem(ProblemDetail.forStatusAndDetail(status, detail));
+    }
+
+    private ResponseEntity<ProblemDetail> problem(ProblemDetail detail) {
+        return ResponseEntity.status(detail.getStatus())
                 .contentType(MediaType.APPLICATION_PROBLEM_JSON)
-                .body(ProblemDetail.forStatusAndDetail(status, detail));
+                .body(detail);
     }
 }
