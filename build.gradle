@@ -13,6 +13,10 @@ java {
 	}
 }
 
+configurations {
+	mockitoAgent
+}
+
 repositories {
 	mavenCentral()
 }
@@ -39,6 +43,9 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'io.rest-assured:rest-assured:7.0.1'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	mockitoAgent('org.mockito:mockito-core') {
+		transitive = false
+	}
 
 	// Lombok
 	implementation "org.projectlombok:lombok:${lombokVersion}"
@@ -55,8 +62,8 @@ dependencyManagement {
 tasks.withType(Test).configureEach {
 	useJUnitPlatform()
 
-	// Fix build warning about `Mockito is currently self-attaching ...`
-	jvmArgs "-javaagent:${configurations.testRuntimeClasspath.find { it.name.contains('mockito-core') }}", '-Xshare:off'
+	// Pass Mockito as an explicit Java agent instead of relying on self-attachment
+	jvmArgs "-javaagent:${configurations.mockitoAgent.singleFile}", '-Xshare:off'
 
 	// show test status after each test
 	testLogging {
