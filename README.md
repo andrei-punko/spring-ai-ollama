@@ -5,7 +5,7 @@
 ## Prerequisites
 - JDK 21
 - Gradle isn't required because of embedded Gradle in the project
-- Docker (used by unit tests and as preferred way to start Ollama)
+- Docker (used by integration tests and as preferred way to start Ollama)
 - Ollama (install it from [official site](https://ollama.com/download) or use it inside Docker container)
 - NVIDIA GPU (recommended) (checked on GeForce RTX 3060 12Gb)
   - On Linux to use GPU you need to install `nvidia-container-toolkit` according
@@ -15,6 +15,13 @@
 
 ```bash
 ./gradlew clean build
+```
+
+Unit tests run with `./gradlew test` and do not require Docker. Integration tests are tagged separately and run
+Docker Compose with Ollama:
+
+```bash
+./gradlew integrationTest
 ```
 
 ## How to start Docker containers with Ollama model and Spring AI application

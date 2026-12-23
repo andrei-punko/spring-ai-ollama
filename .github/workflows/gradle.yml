@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [ master ]
   workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 0'
 
 jobs:
   build:
@@ -23,3 +25,22 @@ jobs:
 
       - name: Build with Gradle Wrapper
         run: ./gradlew build
+
+  integration-test:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: 21
+          distribution: temurin
+          cache: gradle
+
+      - name: Run integration tests with Gradle Wrapper
+        run: ./gradlew integrationTest
