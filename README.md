@@ -36,7 +36,8 @@ The Ollama container is considered healthy once its API server is ready; the mod
 Spring AI on application startup if it is missing.
 
 The model is configured by the `OLLAMA_MODEL_NAME` environment variable. The default is `tinyllama`;
-`docker-compose-prod.yml` sets it to `gemma3:1b` unless overridden in the environment.
+`docker-compose-prod.yml` sets it to `gemma3:1b` unless overridden in the environment. The first startup waits
+up to `10m` for the model download; override this with `OLLAMA_PULL_TIMEOUT` if needed.
 
 ## How to ask question to AI model
 
