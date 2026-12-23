@@ -33,7 +33,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"model\": \"gemma3:1b\",\r\n    \"prompt\": \"Tell me about Minecraft game\",\r\n    \"stream\": false\r\n}",
+					"raw": "{\r\n    \"model\": \"{{ollama-model}}\",\r\n    \"prompt\": \"Tell me about Minecraft game\",\r\n    \"stream\": false\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -62,7 +62,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"model\": \"gemma3:1b\",\r\n    \"messages\": [{\r\n        \"role\": \"user\",\r\n        \"content\": \"Tell me about Minecraft game\"\r\n    }],\r\n    \"stream\": false\r\n}",
+					"raw": "{\r\n    \"model\": \"{{ollama-model}}\",\r\n    \"messages\": [{\r\n        \"role\": \"user\",\r\n        \"content\": \"Tell me about Minecraft game\"\r\n    }],\r\n    \"stream\": false\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"

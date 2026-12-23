@@ -34,6 +34,26 @@
 					]
 				}
 			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response contains answer and conversationId\", function () {",
+							"    const body = pm.response.json();",
+							"    pm.expect(body.answer).to.be.a(\"string\").and.not.empty;",
+							"    pm.expect(body.conversationId).to.be.a(\"string\").and.not.empty;",
+							"    pm.environment.set(\"conversation-id\", body.conversationId);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"response": []
 		},
 		{
@@ -181,6 +201,86 @@
 					"path": [
 						"api",
 						"generate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Продолжить диалог (с conversationId)",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"prompt\": \"А какие ещё языки программирования ты знаешь?\",\r\n    \"conversationId\": \"{{conversation-id}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{service-url}}/api/generate",
+					"host": [
+						"{{service-url}}"
+					],
+					"path": [
+						"api",
+						"generate"
+					]
+				}
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Conversation id is reused and answer is present\", function () {",
+							"    const body = pm.response.json();",
+							"    pm.expect(body.conversationId).to.eql(pm.environment.get(\"conversation-id\"));",
+							"    pm.expect(body.answer).to.be.a(\"string\").and.not.empty;",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"response": []
+		},
+		{
+			"name": "Стриминг ответа (SSE)",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"prompt\": \"Напиши код сортировки пузырьком на Java\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{service-url}}/api/generate/stream",
+					"host": [
+						"{{service-url}}"
+					],
+					"path": [
+						"api",
+						"generate",
+						"stream"
 					]
 				}
 			},
