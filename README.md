@@ -42,6 +42,8 @@ The model is configured by the `OLLAMA_MODEL_NAME` environment variable. The def
 `docker-compose-prod.yml` sets it to `gemma3:1b` unless overridden in the environment. The first startup waits
 up to `10m` for the model download; override this with `OLLAMA_PULL_TIMEOUT` if needed.
 
+Service health is available at `GET http://localhost:8090/actuator/health`.
+
 ## How to ask question to AI model
 
 Send POST request to `/api/generate` endpoint exposed by service with question inside `prompt` field of request body.
