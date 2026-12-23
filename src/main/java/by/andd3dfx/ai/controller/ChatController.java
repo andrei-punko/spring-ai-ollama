@@ -2,6 +2,7 @@ package by.andd3dfx.ai.controller;
 
 import by.andd3dfx.ai.controller.dto.MsgRequest;
 import by.andd3dfx.ai.service.ChatService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,7 +15,7 @@ public class ChatController {
     private final ChatService chatService;
 
     @PostMapping("/api/generate")
-    public String generate(@RequestBody MsgRequest request) {
+    public String generate(@Valid @RequestBody MsgRequest request) {
         return chatService.generate(request);
     }
 }
