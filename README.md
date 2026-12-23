@@ -68,6 +68,13 @@ curl -i -H 'Content-Type: application/json' \
   -X POST http://localhost:8090/api/generate
 ```
 
+For streaming responses use Server-Sent Events endpoint `/api/generate/stream`:
+```shell
+curl -N -H 'Content-Type: application/json' \
+  -d '{ "prompt": "Write code of bubble sort using Java" }' \
+  -X POST http://localhost:8090/api/generate/stream
+```
+
 Or you could use prepared collection of Postman requests from [postman folder](postman). Just import them into your
 Postman
 
