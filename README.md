@@ -35,6 +35,9 @@ The service image is built from the [Dockerfile](Dockerfile), so no local jar bu
 The Ollama container is considered healthy once its API server is ready; the model is pulled automatically by
 Spring AI on application startup if it is missing.
 
+The model is configured by the `OLLAMA_MODEL_NAME` environment variable. The default is `tinyllama`;
+`docker-compose-prod.yml` sets it to `gemma3:1b` unless overridden in the environment.
+
 ## How to ask question to AI model
 
 Send POST request to `/api/generate` endpoint exposed by service with question inside `prompt` field of request body.
@@ -81,8 +84,10 @@ docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama_container oll
 ```
 
 ### Pull an AI model into Ollama Docker container
+
+The application pulls the configured model automatically on startup. To pull it manually:
 ```bash
-docker exec -it ollama_container ollama pull gemma3:4b
+docker exec -it ollama_container ollama pull tinyllama
 ```
 
 ### List AI models inside Ollama Docker container
