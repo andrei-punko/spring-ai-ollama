@@ -21,7 +21,7 @@ class ChatControllerTest {
 
     @Test
     void generate() {
-        var request = MsgRequest.builder().build();
+        var request = new MsgRequest("Tell me about Java");
         var response = "Some answer";
         when(chatService.generate(request)).thenReturn(response);
 

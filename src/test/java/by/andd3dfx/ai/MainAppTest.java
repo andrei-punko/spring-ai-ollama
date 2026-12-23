@@ -29,7 +29,7 @@ class MainAppTest {
     @Test
     void loadContextAndAskQuestion() {
         var response = given()
-                .body(MsgRequest.builder().prompt("Write code of bubble sort using Java").build())
+                .body(new MsgRequest("Write code of bubble sort using Java"))
                 .when()
                 .contentType(ContentType.JSON)
                 .post("/api/generate")

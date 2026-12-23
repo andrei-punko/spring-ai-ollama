@@ -41,7 +41,7 @@ class ChatServiceTest {
         when(requestSpec.call()).thenReturn(responseSpec);
         when(responseSpec.content()).thenReturn("Some answer");
 
-        var result = chatService.generate(MsgRequest.builder().prompt("Tell me about Belarus").build());
+        var result = chatService.generate(new MsgRequest("Tell me about Belarus"));
 
         assertThat(result).isEqualTo("Some answer");
         verify(chatClientBuilder).defaultSystem(anyString());
