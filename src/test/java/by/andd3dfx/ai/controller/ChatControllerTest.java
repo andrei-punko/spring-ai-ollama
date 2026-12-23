@@ -1,6 +1,7 @@
 package by.andd3dfx.ai.controller;
 
 import by.andd3dfx.ai.controller.dto.MsgRequest;
+import by.andd3dfx.ai.controller.dto.MsgResponse;
 import by.andd3dfx.ai.service.ChatService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,6 +28,6 @@ class ChatControllerTest {
 
         var result = chatController.generate(request);
 
-        assertThat(result).isEqualTo(response);
+        assertThat(result).isEqualTo(new MsgResponse(response));
     }
 }

@@ -36,9 +36,9 @@ class MainAppTest {
                 .then()
                 .assertThat()
                 .statusCode(200)
-                .extract().asPrettyString();
+                .extract().asString();
 
         log.info("Got an answer: {}", response);
-        assertThat(response).isNotBlank();
+        assertThat(response).contains("\"answer\"").isNotBlank();
     }
 }

@@ -45,6 +45,7 @@ up to `10m` for the model download; override this with `OLLAMA_PULL_TIMEOUT` if 
 ## How to ask question to AI model
 
 Send POST request to `/api/generate` endpoint exposed by service with question inside `prompt` field of request body.
+The response is JSON with the model answer in the `answer` field: `{"answer": "..."}`.
 For example:
 ```shell
 curl -i -H 'Content-Type: application/json' \

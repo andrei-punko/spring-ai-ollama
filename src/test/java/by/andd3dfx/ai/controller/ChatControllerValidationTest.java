@@ -17,7 +17,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -44,7 +43,7 @@ class ChatControllerValidationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"prompt\":\"Tell me about Belarus\"}"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Some answer"));
+                .andExpect(jsonPath("$.answer").value("Some answer"));
     }
 
     @Test
