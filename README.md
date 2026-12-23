@@ -43,6 +43,7 @@ The model is configured by the `OLLAMA_MODEL_NAME` environment variable. The def
 up to `10m` for the model download; override this with `OLLAMA_PULL_TIMEOUT` if needed.
 
 Service health is available at `GET http://localhost:8090/actuator/health`.
+CORS for `/api/**` allows `http://localhost:*` by default; override it with `CORS_ALLOWED_ORIGIN_PATTERNS`.
 
 ## How to ask question to AI model
 
