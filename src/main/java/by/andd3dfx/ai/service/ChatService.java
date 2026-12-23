@@ -16,7 +16,7 @@ public class ChatService {
     public ChatService(ChatClient.Builder builder, SessionService sessionService) {
         this.chatClient = builder
                 // Adjust system message to define role of AI assistant
-                .defaultSystem("You are a AI assistant answering questions to user")
+                .defaultSystem("You are an AI assistant answering questions to user")
                 .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
                 .build();
     }

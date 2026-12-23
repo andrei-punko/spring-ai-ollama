@@ -56,7 +56,7 @@ class ChatServiceTest {
         var result = chatService.generate("Tell me about Belarus", "conversation-1");
 
         assertThat(result).isEqualTo("Some answer");
-        verify(chatClientBuilder).defaultSystem(anyString());
+        verify(chatClientBuilder).defaultSystem("You are an AI assistant answering questions to user");
     }
 
     @Test
