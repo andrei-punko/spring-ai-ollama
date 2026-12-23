@@ -29,7 +29,6 @@ dependencies {
 	testAndDevelopmentOnly 'org.springframework.boot:spring-boot-docker-compose'
 
 	// Ollama & Spring AI
-	testImplementation 'org.testcontainers:ollama:1.20.6'
 	implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
 	developmentOnly 'org.springframework.ai:spring-ai-spring-boot-docker-compose'
 
