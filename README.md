@@ -32,6 +32,7 @@ docker compose -f docker-compose.yml -f docker-compose-prod.yml up --build
 or use [run-all.bat](run-all.bat) script
 
 The service image is built from the [Dockerfile](Dockerfile), so no local jar build is required beforehand.
+The service container has a Docker `HEALTHCHECK` against `/actuator/health`.
 The Ollama container is considered healthy once its API server is ready; the model is pulled automatically by
 Spring AI on application startup if it is missing.
 
