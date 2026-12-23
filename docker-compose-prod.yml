@@ -1,15 +1,5 @@
 services:
   ollama-model:
-    image: ollama/ollama:0.40.25
-    container_name: ollama_container
-    ports:
-      - "11434:11434"
-    healthcheck:
-      test: [ "CMD-SHELL", "ollama list >/dev/null 2>&1" ]
-      interval: 10s
-      timeout: 5s
-      retries: 30
-      start_period: 10s
     deploy: # according to instruction: https://docs.docker.com/compose/how-tos/gpu-support/
       resources:
         reservations:
@@ -17,10 +7,6 @@ services:
             - driver: nvidia
               count: all  # use `all` for all GPUs or `1` for one GPU
               capabilities: [ gpu ]
-    command: serve
-    volumes:
-      - ./ollama:/root/.ollama
-    pull_policy: missing
     restart: unless-stopped
 
   service:

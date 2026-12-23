@@ -27,13 +27,16 @@ Docker Compose with Ollama:
 ## How to start Docker containers with Ollama model and Spring AI application
 
 ```bash
-docker compose -f docker-compose-prod.yml up --build
+docker compose -f docker-compose.yml -f docker-compose-prod.yml up --build
 ```
 or use [run-all.bat](run-all.bat) script
 
 The service image is built from the [Dockerfile](Dockerfile), so no local jar build is required beforehand.
 The Ollama container is considered healthy once its API server is ready; the model is pulled automatically by
 Spring AI on application startup if it is missing.
+
+[docker-compose.yml](docker-compose.yml) defines the shared Ollama container. `docker-compose-prod.yml` is an
+override that adds GPU access and the Spring AI service.
 
 The model is configured by the `OLLAMA_MODEL_NAME` environment variable. The default is `tinyllama`;
 `docker-compose-prod.yml` sets it to `gemma3:1b` unless overridden in the environment. The first startup waits
