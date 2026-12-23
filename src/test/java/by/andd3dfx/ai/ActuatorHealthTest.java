@@ -14,7 +14,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
         "spring.docker.compose.enabled=false",
-        "spring.ai.ollama.init.pull-model-strategy=never"
+        "spring.ai.ollama.init.pull-model-strategy=never",
+        "spring.ai.ollama.base-url=http://localhost:59999"
 })
 class ActuatorHealthTest {
 
@@ -29,9 +30,9 @@ class ActuatorHealthTest {
     }
 
     @Test
-    void healthEndpointIsAvailable() throws Exception {
+    void healthEndpointIsDownWhenOllamaIsUnavailable() throws Exception {
         mockMvc.perform(get("/actuator/health"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("UP"));
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.status").value("DOWN"));
     }
 }
