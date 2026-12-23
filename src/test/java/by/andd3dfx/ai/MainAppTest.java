@@ -15,7 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
 @Tag("integration")
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "spring.docker.compose.skip.in-tests=false")
 class MainAppTest {
 
     @LocalServerPort
