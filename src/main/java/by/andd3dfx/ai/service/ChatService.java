@@ -20,7 +20,7 @@ public class ChatService {
 
     public String generate(MsgRequest request) {
         var prompt = request.prompt();
-        log.info("Got prompt: {}", prompt);
+        log.debug("Got prompt ({} chars)", prompt.length());
 
         return chatClient.prompt()
                 .user(prompt)
