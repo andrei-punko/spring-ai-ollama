@@ -1,6 +1,6 @@
 services:
   ollama-model:
-    image: ollama/ollama:0.6.5
+    image: ollama/ollama:0.40.25
     container_name: ollama_container
     ports:
       - "11434:11434"
