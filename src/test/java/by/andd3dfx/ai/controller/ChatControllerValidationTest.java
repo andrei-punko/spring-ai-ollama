@@ -17,12 +17,14 @@ import org.springframework.web.client.ResourceAccessException;
 import reactor.core.publisher.Flux;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -44,18 +46,31 @@ class ChatControllerValidationTest {
 
     @Test
     void returnsAnswerForValidPrompt() throws Exception {
-        when(chatService.generate(any())).thenReturn("Some answer");
+        when(chatService.generate(anyString(), anyString())).thenReturn("Some answer");
 
         mockMvc.perform(post("/api/generate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"prompt\":\"Tell me about Belarus\"}"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.conversationId").isNotEmpty())
+                .andExpect(jsonPath("$.answer").value("Some answer"));
+    }
+
+    @Test
+    void keepsProvidedConversationId() throws Exception {
+        when(chatService.generate("Hello", "conversation-1")).thenReturn("Some answer");
+
+        mockMvc.perform(post("/api/generate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"prompt\":\"Hello\",\"conversationId\":\"conversation-1\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.conversationId").value("conversation-1"))
                 .andExpect(jsonPath("$.answer").value("Some answer"));
     }
 
     @Test
     void streamsAnswerForValidPrompt() throws Exception {
-        when(chatService.generateStream(any())).thenReturn(Flux.just("first ", "second"));
+        when(chatService.generateStream(anyString(), anyString())).thenReturn(Flux.just("first ", "second"));
 
         MvcResult mvcResult = mockMvc.perform(post("/api/generate/stream")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -65,6 +80,7 @@ class ChatControllerValidationTest {
 
         mockMvc.perform(asyncDispatch(mvcResult))
                 .andExpect(status().isOk())
+                .andExpect(header().exists("X-Conversation-Id"))
                 .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_EVENT_STREAM))
                 .andExpect(content().string(containsString("first")))
                 .andExpect(content().string(containsString("second")));
@@ -105,7 +121,7 @@ class ChatControllerValidationTest {
 
     @Test
     void returnsServiceUnavailableWhenOllamaIsUnreachable() throws Exception {
-        when(chatService.generate(any())).thenThrow(new ResourceAccessException("Connection refused"));
+        when(chatService.generate(anyString(), anyString())).thenThrow(new ResourceAccessException("Connection refused"));
 
         mockMvc.perform(post("/api/generate")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -116,7 +132,7 @@ class ChatControllerValidationTest {
 
     @Test
     void returnsServiceUnavailableOnTransientAiFailure() throws Exception {
-        when(chatService.generate(any())).thenThrow(new TransientAiException("503 - model is loading"));
+        when(chatService.generate(anyString(), anyString())).thenThrow(new TransientAiException("503 - model is loading"));
 
         mockMvc.perform(post("/api/generate")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -127,7 +143,7 @@ class ChatControllerValidationTest {
 
     @Test
     void returnsBadGatewayOnNonTransientAiFailure() throws Exception {
-        when(chatService.generate(any())).thenThrow(new NonTransientAiException("404 - model not found"));
+        when(chatService.generate(anyString(), anyString())).thenThrow(new NonTransientAiException("404 - model not found"));
 
         mockMvc.perform(post("/api/generate")
                         .contentType(MediaType.APPLICATION_JSON)

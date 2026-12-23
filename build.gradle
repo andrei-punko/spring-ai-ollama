@@ -31,6 +31,8 @@ dependencies {
 
 	// Ollama & Spring AI
 	implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+	implementation 'org.springframework.ai:spring-ai-session-advisor'
+	implementation 'org.springframework.ai:spring-ai-autoconfigure-model-session'
 	developmentOnly 'org.springframework.ai:spring-ai-spring-boot-docker-compose'
 
 	// Testing

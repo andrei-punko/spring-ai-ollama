@@ -22,12 +22,11 @@ class ChatControllerTest {
 
     @Test
     void generate() {
-        var request = new MsgRequest("Tell me about Java");
-        var response = "Some answer";
-        when(chatService.generate(request)).thenReturn(response);
+        var request = new MsgRequest("Tell me about Java", "conversation-1");
+        when(chatService.generate("Tell me about Java", "conversation-1")).thenReturn("Some answer");
 
         var result = chatController.generate(request);
 
-        assertThat(result).isEqualTo(new MsgResponse(response));
+        assertThat(result).isEqualTo(new MsgResponse("conversation-1", "Some answer"));
     }
 }

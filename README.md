@@ -48,7 +48,10 @@ CORS for `/api/**` allows `http://localhost:*` by default; override it with `COR
 ## How to ask question to AI model
 
 Send POST request to `/api/generate` endpoint exposed by service with question inside `prompt` field of request body.
-The response is JSON with the model answer in the `answer` field: `{"answer": "..."}`.
+The response is JSON with the model answer in the `answer` field and the conversation identifier:
+`{"conversationId": "...", "answer": "..."}`. Pass the same `conversationId` in the next request to continue the
+dialog; if omitted, a new conversation is started. Conversation history is kept in memory and is not persisted across
+restarts.
 For example:
 ```shell
 curl -i -H 'Content-Type: application/json' \
@@ -74,6 +77,8 @@ curl -N -H 'Content-Type: application/json' \
   -d '{ "prompt": "Write code of bubble sort using Java" }' \
   -X POST http://localhost:8090/api/generate/stream
 ```
+The conversation identifier is returned in the `X-Conversation-Id` response header; send it in the request body as
+`conversationId` to continue the same conversation.
 
 Or you could use prepared collection of Postman requests from [postman folder](postman). Just import them into your
 Postman

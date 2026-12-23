@@ -1,8 +1,9 @@
 package by.andd3dfx.ai.service;
 
-import by.andd3dfx.ai.controller.dto.MsgRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.session.SessionService;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -12,29 +13,30 @@ public class ChatService {
 
     private final ChatClient chatClient;
 
-    public ChatService(ChatClient.Builder builder) {
+    public ChatService(ChatClient.Builder builder, SessionService sessionService) {
         this.chatClient = builder
                 // Adjust system message to define role of AI assistant
                 .defaultSystem("You are a AI assistant answering questions to user")
+                .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
                 .build();
     }
 
-    public String generate(MsgRequest request) {
-        var prompt = request.prompt();
-        log.debug("Got prompt ({} chars)", prompt.length());
+    public String generate(String prompt, String conversationId) {
+        log.debug("Got prompt ({} chars) for conversation {}", prompt.length(), conversationId);
 
         return chatClient.prompt()
                 .user(prompt)
+                .advisors(SessionAdvisors.session(conversationId))
                 .call()
                 .content();
     }
 
-    public Flux<String> generateStream(MsgRequest request) {
-        var prompt = request.prompt();
-        log.debug("Got prompt ({} chars)", prompt.length());
+    public Flux<String> generateStream(String prompt, String conversationId) {
+        log.debug("Got prompt ({} chars) for conversation {}", prompt.length(), conversationId);
 
         return chatClient.prompt()
                 .user(prompt)
+                .advisors(SessionAdvisors.session(conversationId))
                 .stream()
                 .content();
     }
