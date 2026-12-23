@@ -5,7 +5,11 @@ services:
     ports:
       - "11434:11434"
     healthcheck:
-      test: ollama --version && ollama run tinyllama
+      test: [ "CMD-SHELL", "ollama list >/dev/null 2>&1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
 # -- Commented because of absence of GPU on GitHub build server --
 #    deploy: # according to instruction: https://docs.docker.com/compose/how-tos/gpu-support/
 #      resources:
@@ -18,8 +22,6 @@ services:
     command: serve
     volumes:
       - ./ollama:/root/.ollama
-      - ./entrypoint.sh:/entrypoint.sh
     pull_policy: missing
     tty: true
     restart: no
-    entrypoint: [ "/usr/bin/bash", "/entrypoint.sh", "tinyllama" ]

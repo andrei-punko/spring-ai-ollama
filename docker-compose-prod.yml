@@ -5,11 +5,11 @@ services:
     ports:
       - "11434:11434"
     healthcheck:
-      test: [ "CMD-SHELL", "ollama show gemma3:1b >/dev/null 2>&1" ]
+      test: [ "CMD-SHELL", "ollama list >/dev/null 2>&1" ]
       interval: 10s
       timeout: 5s
       retries: 30
-      start_period: 30s
+      start_period: 10s
     deploy: # according to instruction: https://docs.docker.com/compose/how-tos/gpu-support/
       resources:
         reservations:
@@ -20,10 +20,8 @@ services:
     command: serve
     volumes:
       - ./ollama:/root/.ollama
-      - ./entrypoint.sh:/entrypoint.sh
     pull_policy: missing
     restart: unless-stopped
-    entrypoint: [ "/usr/bin/bash", "/entrypoint.sh", "gemma3:1b" ]
 
   service:
     build:

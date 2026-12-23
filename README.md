@@ -32,7 +32,8 @@ docker compose -f docker-compose-prod.yml up --build
 or use [run-all.bat](run-all.bat) script
 
 The service image is built from the [Dockerfile](Dockerfile), so no local jar build is required beforehand.
-The Ollama container is considered healthy only after the `gemma3:1b` model is available.
+The Ollama container is considered healthy once its API server is ready; the model is pulled automatically by
+Spring AI on application startup if it is missing.
 
 ## How to ask question to AI model
 
