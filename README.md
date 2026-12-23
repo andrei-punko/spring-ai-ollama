@@ -20,9 +20,12 @@
 ## How to start Docker containers with Ollama model and Spring AI application
 
 ```bash
-docker compose -f docker-compose-prod.yml up
+docker compose -f docker-compose-prod.yml up --build
 ```
 or use [run-all.bat](run-all.bat) script
+
+The service image is built from the [Dockerfile](Dockerfile), so no local jar build is required beforehand.
+The Ollama container is considered healthy only after the `gemma3:1b` model is available.
 
 ## How to ask question to AI model
 

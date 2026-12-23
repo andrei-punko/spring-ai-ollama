@@ -5,7 +5,11 @@ services:
     ports:
       - "11434:11434"
     healthcheck:
-      test: ollama --version
+      test: [ "CMD-SHELL", "ollama show gemma3:1b >/dev/null 2>&1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
     deploy: # according to instruction: https://docs.docker.com/compose/how-tos/gpu-support/
       resources:
         reservations:
@@ -18,20 +22,21 @@ services:
       - ./ollama:/root/.ollama
       - ./entrypoint.sh:/entrypoint.sh
     pull_policy: missing
-    restart: no
+    restart: unless-stopped
     entrypoint: [ "/usr/bin/bash", "/entrypoint.sh", "gemma3:1b" ]
 
   service:
-    image: openjdk:21-jdk-slim
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: spring-ai-ollama:latest
     container_name: spring_ai_app
     ports:
       - "8090:8090"
     depends_on:
-      - ollama-model
-    volumes:
-      - ./build/libs/spring-ai-ollama-0.0.1-SNAPSHOT.jar:/usr/local/app.jar
+      ollama-model:
+        condition: service_healthy
     environment:
       OLLAMA_BASE_URL: http://ollama-model:11434
       OLLAMA_MODEL_NAME: gemma3:1b
-    restart: no
-    entrypoint: [ "java", "-jar", "/usr/local/app.jar" ]
+    restart: unless-stopped
